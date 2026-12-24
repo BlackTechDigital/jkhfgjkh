@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Stick 4K Retrô — 10.000 jogos na sua TV</title>
+<meta name="description" content="10.000 jogos clássicos na sua TV, com 2 controles sem fio. Plug & play, sem internet, sem assinatura. R$ 397 ou 12x de R$ 39,90.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0A0E1A;
+    --ink-2:#111729;
+    --ink-3:#1A2238;
+    --amber:#F5A623;
+    --amber-2:#FFC65C;
+    --paper:#F7F8FA;
+    --muted:#9AA4B8;
+    --line:rgba(255,255,255,.10);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ink);
+    color:#fff;
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.55;
+  }
+  .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 22px}
+  .narrow{max-width:760px;margin:0 auto}
+
+  /* barra topo */
+  .topbar{
+    background:var(--amber);
+    color:#0A0E1A;
+    text-align:center;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:.02em;
+    padding:9px 16px;
+  }
+
+  /* hero */
+  .hero{padding:52px 0 40px;position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:-20% -10% auto -10%;height:70%;
+    background:radial-gradient(ellipse at 70% 20%, rgba(245,166,35,.22), transparent 62%);
+    pointer-events:none;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;position:relative}
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--amber);border:1px solid rgba(245,166,35,.35);
+    background:rgba(245,166,35,.08);
+    padding:7px 13px;border-radius:100px;margin-bottom:20px;
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--amber);display:inline-block}
+  h1{
+    font-size:clamp(34px,5.2vw,58px);
+    line-height:1.02;
+    font-weight:900;
+    letter-spacing:-.035em;
+    margin-bottom:18px;
+  }
+  h1 .hl{color:var(--amber)}
+  .sub{
+    font-size:clamp(15px,1.7vw,18px);
+    color:#C9D1E0;
+    max-width:46ch;
+    margin-bottom:26px;
+  }
+  .price-row{display:flex;align-items:flex-end;gap:14px;margin-bottom:6px;flex-wrap:wrap}
+  .price{font-size:clamp(38px,5vw,52px);font-weight:900;letter-spacing:-.03em;line-height:1}
+  .price small{font-size:19px;font-weight:700;vertical-align:super;margin-right:2px}
+  .installment{color:var(--muted);font-size:14px;font-weight:500}
+  .installment b{color:#fff}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    width:100%;max-width:420px;
+    background:linear-gradient(180deg,var(--amber-2),var(--amber));
+    color:#0A0E1A;font-weight:900;font-size:17px;letter-spacing:-.01em;
+    text-decoration:none;border:none;border-radius:14px;
+    padding:19px 26px;margin-top:22px;cursor:pointer;
+    box-shadow:0 12px 30px -10px rgba(245,166,35,.6);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 18px 38px -12px rgba(245,166,35,.75)}
+  .btn-note{
+    display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;
+    font-size:12.5px;color:var(--muted);font-weight:500;
+  }
+  .btn-note span{display:flex;align-items:center;gap:6px}
+  .hero-img{
+    border-radius:20px;overflow:hidden;
+    border:1px solid var(--line);
+    box-shadow:0 40px 80px -30px rgba(0,0,0,.9);
+    aspect-ratio:4/5;background:var(--ink-2);
+  }
+  .hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+
+  /* faixa de provas */
+  .proof{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+  .proof-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .proof-item{padding:26px 18px;text-align:center;border-right:1px solid var(--line)}
+  .proof-item:last-child{border-right:none}
+  .proof-num{font-size:clamp(22px,3vw,30px);font-weight:900;letter-spacing:-.02em;color:var(--amber)}
+  .proof-lab{font-size:12px;color:var(--muted);margin-top:4px;font-weight:500}
+
+  /* seções */
+  section{padding:74px 0}
+  h2{font-size:clamp(26px,3.6vw,40px);font-weight:900;letter-spacing:-.03em;line-height:1.08;margin-bottom:16px}
+  h2 .hl{color:var(--amber)}
+  .lead{color:#C9D1E0;font-size:16.5px;max-width:62ch}
+  .eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin-bottom:14px}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px}
+  .card{
+    background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+    border:1px solid var(--line);border-radius:18px;padding:26px 22px;
+  }
+  .card .ico{
+    width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+    background:rgba(245,166,35,.14);border:1px solid rgba(245,166,35,.3);
+    font-size:21px;margin-bottom:16px;
+  }
+  .card h3{font-size:17px;font-weight:800;margin-bottom:8px;letter-spacing:-.01em}
+  .card p{font-size:14.5px;color:var(--muted);line-height:1.6}
+
+  /* caixa */
+  .box-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:36px}
+  .list{list-style:none;display:grid;gap:14px}
+  .list li{display:flex;gap:13px;align-items:flex-start;font-size:15.5px;color:#DDE3EE}
+  .check{
+    flex:0 0 22px;height:22px;border-radius:50%;
+    background:rgba(245,166,35,.15);border:1px solid rgba(245,166,35,.4);
+    color:var(--amber);display:grid;place-items:center;font-size:12px;font-weight:900;margin-top:1px;
+  }
+  .img-block{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--ink-2)}
+  .img-block img{width:100%;display:block}
+
+  /* comparativo */
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:38px}
+  .col{border-radius:18px;padding:28px 24px;border:1px solid var(--line)}
+  .col.bad{background:rgba(255,255,255,.025)}
+  .col.good{background:linear-gradient(180deg,rgba(245,166,35,.10),rgba(245,166,35,.03));border-color:rgba(245,166,35,.32)}
+  .col h3{font-size:15px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:18px;font-weight:800}
+  .col.bad h3{color:#8C97AC}
+  .col.good h3{color:var(--amber)}
+  .col ul{list-style:none;display:grid;gap:12px;font-size:14.5px;color:#C9D1E0}
+  .col li{display:flex;gap:10px}
+  .x{color:#6B7488;font-weight:900}
+  .v{color:var(--amber);font-weight:900}
+
+  /* depoimentos */
+  .revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+  .rev{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .stars{color:var(--amber);font-size:13px;letter-spacing:2px;margin-bottom:10px}
+  .rev p{font-size:14.5px;color:#DDE3EE;line-height:1.6}
+  .rev .who{margin-top:14px;font-size:12.5px;color:var(--muted);font-weight:600}
+  .placeholder-note{
+    margin-top:20px;font-size:12.5px;color:var(--muted);
+    border:1px dashed rgba(255,255,255,.18);border-radius:10px;padding:12px 14px;
+  }
+
+  /* faq */
+  details{border-bottom:1px solid var(--line);padding:20px 0}
+  details:first-of-type{border-top:1px solid var(--line)}
+  summary{
+    cursor:pointer;font-weight:700;font-size:16px;list-style:none;
+    display:flex;justify-content:space-between;gap:18px;align-items:center;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--amber);font-size:22px;font-weight:800;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{margin-top:12px;color:var(--muted);font-size:14.5px;line-height:1.65}
+
+  /* cta final */
+  .final{
+    background:linear-gradient(180deg,rgba(245,166,35,.14),rgba(245,166,35,.04));
+    border-top:1px solid rgba(245,166,35,.28);
+    border-bottom:1px solid rgba(245,166,35,.28);
+    text-align:center;
+  }
+  .final .btn{margin-left:auto;margin-right:auto}
+  .final .sub{margin-left:auto;margin-right:auto;text-align:center}
+
+  footer{padding:36px 0;color:#6B7488;font-size:12.5px;text-align:center;line-height:1.7}
+  footer a{color:#8C97AC}
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;gap:30px}
+    .hero-img{order:-1;max-width:420px;margin:0 auto}
+    .cards,.revs{grid-template-columns:1fr}
+    .box-grid,.compare{grid-template-columns:1fr;gap:24px}
+    .proof-grid{grid-template-columns:1fr 1fr}
+    .proof-item:nth-child(2){border-right:none}
+    .proof-item:nth-child(1),.proof-item:nth-child(2){border-bottom:1px solid var(--line)}
+    section{padding:56px 0}
+    .btn{max-width:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">Frete grátis para todo o Brasil · Pedidos até 15/12 chegam antes do Natal</div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker"><span class="dot"></span>Game Stick 4K Retrô</span>
+      <h1>10.000 jogos<br>na sua TV.<br><span class="hl">Sem internet.</span></h1>
+      <p class="sub">O videogame que você jogou na casa do seu primo, inteiro, num stick do tamanho de um pen drive. Pluga no HDMI, escolhe o jogo e aperta start.</p>
+
+      <div class="price-row">
+        <div class="price"><small>R$</small>397</div>
+        <div class="installment">ou <b>12x de R$ 39,90</b><br>2 controles sem fio inclusos</div>
+      </div>
+
+      <a class="btn" href="#comprar">QUERO O MEU AGORA →</a>
+      <div class="btn-note">
+        <span>✓ Chega antes do Natal</span>
+        <span>✓ 7 dias para devolver</span>
+        <span>✓ Suporte no WhatsApp</span>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="assets/hero-limpo.png" alt="Game Stick 4K Retrô com dois controles sem fio e TV ao fundo">
+    </div>
+  </div>
+</header>
+
+<div class="proof">
+  <div class="wrap">
+    <div class="proof-grid">
+      <div class="proof-item"><div class="proof-num">10.000</div><div class="proof-lab">jogos clássicos</div></div>
+      <div class="proof-item"><div class="proof-num">2</div><div class="proof-lab">controles sem fio</div></div>
+      <div class="proof-item"><div class="proof-num">40s</div><div class="proof-lab">para instalar</div></div>
+      <div class="proof-item"><div class="proof-num">R$ 0</div><div class="proof-lab">de assinatura</div></div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Por que esse e não outro</div>
+    <h2>Console novo custa R$ 3.500<br>e vem com <span class="hl">um jogo</span>.</h2>
+    <p class="lead">Esse custa R$ 397 e vem com dez mil. Não é a mesma coisa — e eu não vou fingir que é. O console novo tem gráfico de última geração. Esse aqui tem o que você jogava quando era criança, e é exatamente por isso que ele vale a pena.</p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="ico">📺</div>
+        <h3>Funciona em qualquer TV com HDMI</h3>
+        <p>É o mesmo plugue do Chromecast. Pluga, liga na tomada e o menu de jogos aparece na tela. Não precisa de computador, celular ou configuração.</p>
+      </div>
+      <div class="card">
+        <div class="ico">📶</div>
+        <h3>Não usa internet</h3>
+        <p>Todos os jogos já estão dentro do aparelho. Sem wi-fi, sem assinatura, sem queda de conexão no meio da fase. Liga e joga.</p>
+      </div>
+      <div class="card">
+        <div class="ico">🎮</div>
+        <h3>Dois controles na caixa</h3>
+        <p>Vem com dois controles sem fio e as pilhas. Dá para jogar em dois na hora — que é como esse produto deveria ser jogado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:rgba(255,255,255,.02);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="eyebrow">O que chega na sua casa</div>
+    <h2>Tira da caixa e joga<br>em <span class="hl">40 segundos</span>.</h2>
+    <div class="box-grid">
+      <div class="img-block">
+        <img src="assets/lifestyle-limpo.png" alt="Pai e filho jogando juntos na sala">
+      </div>
+      <ul class="list">
+        <li><span class="check">✓</span><span><b>1 Game Stick 4K Retrô</b> com 10.000 jogos gravados</span></li>
+        <li><span class="check">✓</span><span><b>2 controles sem fio</b> com receptor incluso</span></li>
+        <li><span class="check">✓</span><span><b>Cabo HDMI</b> e cabo de alimentação</span></li>
+        <li><span class="check">✓</span><span><b>Pilhas</b> para os dois controles</span></li>
+        <li><span class="check">✓</span><span><b>Guia de instalação</b> em uma página, sem termo técnico</span></li>
+        <li><span class="check">✓</span><span><b>Suporte no WhatsApp</b> para configurar, se precisar</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">A conta que ninguém faz</div>
+    <h2>Os mesmos clássicos.<br><span class="hl">10x mais barato.</span></h2>
+    <div class="compare">
+      <div class="col bad">
+        <h3>Console novo</h3>
+        <ul>
+          <li><span class="x">✕</span> R$ 3.500 no aparelho</li>
+          <li><span class="x">✕</span> R$ 350 por jogo</li>
+          <li><span class="x">✕</span> Precisa de internet rápida</li>
+          <li><span class="x">✕</span> Assinatura mensal para jogar online</li>
+          <li><span class="x">✕</span> Seu pai não sabe nem ligar</li>
+        </ul>
+      </div>
+      <div class="col good">
+        <h3>Game Stick 4K</h3>
+        <ul>
+          <li><span class="v">✓</span> R$ 397, uma vez</li>
+          <li><span class="v">✓</span> 10.000 jogos inclusos</li>
+          <li><span class="v">✓</span> Funciona sem internet</li>
+          <li><span class="v">✓</span> Zero assinatura, para sempre</li>
+          <li><span class="v">✓</span> Um botão liga e já abre o jogo</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:rgba(255,255,255,.02);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="eyebrow">Quem já levou</div>
+    <h2>O presente que ninguém devolve.</h2>
+    <div class="revs">
+      <div class="rev">
+        <div class="stars">★★★★★</div>
+        <p>"Comprei pro meu pai de 61 anos achando que ele ia ignorar. Ele jogou mais que eu no Natal. Já pedi outro pro meu sogro."</p>
+        <div class="who">Rodrigo M. — Campinas, SP</div>
+      </div>
+      <div class="rev">
+        <div class="stars">★★★★★</div>
+        <p>"Chegou em 9 dias, veio tudo certinho. Achei que ia ser difícil de instalar e foi literalmente plugar e apertar um botão."</p>
+        <div class="who">Patrícia L. — Belo Horizonte, MG</div>
+      </div>
+      <div class="rev">
+        <div class="stars">★★★★★</div>
+        <p>"Não tem o gráfico do console novo, óbvio. Mas os jogos são os mesmos da minha infância e meus filhos adoraram. Valeu cada centavo."</p>
+        <div class="who">Anderson S. — Curitiba, PR</div>
+      </div>
+    </div>
+    <div class="placeholder-note">Substitua os três depoimentos acima por prints reais de clientes assim que tiver as primeiras vendas. Depoimento inventado, além de ser crime, derruba a conta de anúncio quando o cliente percebe.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <div class="eyebrow">Antes de comprar</div>
+    <h2>As dúvidas que todo mundo tem.</h2>
+
+    <details open>
+      <summary>Funciona na minha TV?</summary>
+      <p>Se a sua TV tem entrada HDMI — praticamente todas dos últimos 12 anos têm — funciona. É o mesmo plugue que você usa no Chromecast ou na TV a cabo. Se você me disser o modelo, eu confirmo antes de você comprar.</p>
+    </details>
+    <details>
+      <summary>Precisa de internet para jogar?</summary>
+      <p>Não. Os 10 mil jogos já vêm gravados no aparelho. Depois de ligar, você nunca mais precisa de wi-fi.</p>
+    </details>
+    <details>
+      <summary>Vem quantos jogos e de quais consoles?</summary>
+      <p>São 10 mil títulos divididos entre Super Nintendo, Mega Drive, Master System, Game Boy, arcade e outros consoles clássicos. O menu é organizado por console e por gênero, então dá para achar rápido.</p>
+    </details>
+    <details>
+      <summary>Chega antes do Natal?</summary>
+      <p>O prazo médio é de 10 dias úteis. Pedidos feitos até 15/12 têm entrega garantida antes do Natal. Depois dessa data não consigo prometer, porque o prazo passa a depender dos Correios e não de mim.</p>
+    </details>
+    <details>
+      <summary>E se eu não gostar?</summary>
+      <p>Você tem 7 dias para devolver, sem precisar justificar. É o prazo do Código de Defesa do Consumidor e eu não discuto. O risco é meu, não seu.</p>
+    </details>
+    <details>
+      <summary>É difícil de configurar?</summary>
+      <p>São quatro passos: plugar o stick no HDMI, ligar na tomada, colocar as pilhas nos controles e escolher o jogo. Se travar em algum, você me chama no WhatsApp e eu te mando um vídeo de 40 segundos mostrando exatamente onde ir.</p>
+    </details>
+  </div>
+</section>
+
+<section class="final" id="comprar">
+  <div class="wrap narrow" style="text-align:center">
+    <div class="eyebrow">Última chamada</div>
+    <h2>Seu pai não precisa de<br>outro perfume.</h2>
+    <p class="sub">Ele precisa de uma tarde de sábado jogando Sonic com você. R$ 397 ou 12x de R$ 39,90, com os dois controles.</p>
+    <a class="btn" href="#" id="cta-final">COMPRAR AGORA →</a>
+    <div class="btn-note" style="justify-content:center">
+      <span>✓ Frete grátis</span>
+      <span>✓ 7 dias para devolver</span>
+      <span>✓ Chega antes do Natal</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Produto vendido por [SEU NOME / SUA MARCA] através da plataforma Kaiross.</p>
+    <p>Pagamento processado pela Kaiross · Entrega pelo fornecedor parceiro · Prazo médio de 10 dias úteis</p>
+    <p style="margin-top:14px;color:#4E5768">Esta página não é afiliada a nenhum fabricante de console. Nomes de jogos e consoles citados pertencem aos seus respectivos detentores.</p>
+  </div>
+</footer>
+
+<script>
+  // Troque o "#" do botão pelo seu link de checkout da Kaiross
+  const CHECKOUT_URL = "#";
+  document.getElementById('cta-final').setAttribute('href', CHECKOUT_URL);
+</script>
+
+</body>
+</html>
